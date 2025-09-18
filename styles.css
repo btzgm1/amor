@@ -1,0 +1,134 @@
+body {
+    background: #fce4ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    overflow: hidden;
+    color: #880e4f;
+}
+
+.initial-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color: #fff8e1;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.initial-heart {
+    font-size: 10em;
+    animation: pulse 1.5s infinite;
+    color: #e91e63;
+}
+
+.click-message {
+    font-size: 1.5em;
+    margin-top: 10px;
+    color: #d81b60;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.main-container {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    height: 90vh;
+    max-height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* Distribuye el espacio entre los elementos */
+    align-items: center;
+    background-color: #fff8e1;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.love-message {
+    font-size: 2.2em;
+    line-height: 1.4;
+    text-align: center; /* Centra el mensaje en el contenedor */
+    color: #d81b60;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideInText 2s forwards;
+    white-space: pre-wrap;
+    animation-delay: 0.5s;
+}
+
+.clock-container {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    font-size: 1.4em;
+    animation: fadeIn 2s forwards;
+    animation-delay: 4.5s;
+    opacity: 0;
+    z-index: 2;
+    color: #d81b60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 450px;
+}
+
+#countdown-prefix {
+    font-size: 0.8em;
+    margin-bottom: 5px;
+}
+
+#countdown {
+    font-weight: bold;
+    color: #e91e63;
+    font-size: 1.1em;
+}
+
+/* Animaciones */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideInText {
+    0% { transform: translateY(-50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Media Queries para dispositivos móviles */
+@media (max-width: 768px) {
+    .initial-heart {
+        font-size: 7em;
+    }
+    .main-container {
+        height: 95vh;
+        width: 95%;
+        padding: 10px;
+    }
+    .love-message {
+        font-size: 1.5em;
+    }
+    .clock-container {
+        bottom: 15px;
+        font-size: 1.2em;
+    }
+}
